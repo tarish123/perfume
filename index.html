@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Essence Royale | Timeless Fragrances</title>
+    <style>
+        /* CSS Variables for Brand Consistency */
+        :root {
+            --bg-cream: #f9f7f2;
+            --gold-accent: #b89a5b;
+            --deep-black: #1a1a1a;
+            --text-gray: #4a4a4a;
+            --white: #ffffff;
+        }
+
+        /* Global Styles */
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+            font-family: 'Garamond', serif, 'Segoe UI', sans-serif; 
+        }
+
+        body { 
+            background-color: var(--bg-cream); 
+            color: var(--deep-black); 
+            scroll-behavior: smooth; 
+            line-height: 1.6; 
+        }
+
+        a { 
+            text-decoration: none; 
+            color: inherit; 
+            transition: 0.3s; 
+        }
+
+        /* Navigation & Top Bar */
+        .top-bar { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            padding: 12px 5%; 
+            background: var(--deep-black); 
+            color: var(--white); 
+            font-size: 0.75rem; 
+            letter-spacing: 2px; 
+            text-transform: uppercase; 
+            position: sticky; 
+            top: 0; 
+            z-index: 1000; 
+        }
+
+        .btn-nav { 
+            padding: 8px 18px; 
+            border: 1px solid var(--white); 
+            font-weight: bold; 
+            font-size: 0.7rem; 
+        }
+
+        .btn-gold { 
+            background: var(--gold-accent); 
+            border-color: var(--gold-accent); 
+            color: white; 
+            margin-right: 10px; 
+        }
+
+        header { 
+            text-align: center; 
+            padding: 60px 0; 
+            background: var(--white); 
+            border-bottom: 1px solid #e5e0d5; 
+        }
+
+        .logo { 
+            font-size: 2.5rem; 
+            font-weight: 300; 
+            letter-spacing: 8px; 
+            text-transform: uppercase; 
+        }
+
+        .logo span { 
+            color: var(--gold-accent); 
+            font-weight: 600; 
+        }
+
+        nav ul { 
+            display: flex; 
+            justify-content: center; 
+            gap: 40px; 
+            list-style: none; 
+            margin-top: 25px; 
+            text-transform: uppercase; 
+            font-size: 0.8rem; 
+            letter-spacing: 2px; 
+            color: var(--text-gray); 
+        }
+
+        nav a:hover { 
+            color: var(--gold-accent); 
+        }
+
+        /* Hero Section */
+        #hero { 
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?q=80&w=1600&auto=format&fit=crop'); 
+            background-size: cover; 
+            background-position: center;
+            color: white;
+            text-align: center; 
+            height: 70vh; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+            align-items: center; 
+        }
+
+        #hero h2 { 
+            font-size: 2.2rem; 
+            margin-bottom: 20px; 
+            text-transform: uppercase; 
+            letter-spacing: 4px; 
+            font-weight: 300; 
+            color: white;
+        }
+
+        #hero p { 
+            letter-spacing: 4px; 
+            text-transform: uppercase; 
+            font-size: 0.9rem; 
+        }
+
+        /* Sections General */
+        section { 
+            padding: 80px 10%; 
+            border-bottom: 1px solid #e5e0d5; 
+        }
+
+        h2 { 
+            font-size: 2.2rem; 
+            margin-bottom: 45px; 
+            text-transform: uppercase; 
+            letter-spacing: 4px; 
+            text-align: center; 
+            font-weight: 300; 
+        }
+
+        h2::after { 
+            content: ''; 
+            display: block; 
+            width: 60px; 
+            height: 1px; 
+            background: var(--gold-accent); 
+            margin: 20px auto; 
+        }
+
+        /* Selection / Pricing */
+        #selection { 
+            padding-top: 0; 
+        }
+
+        .plan-grid { 
+            display: flex; 
+            justify-content: center; 
+            gap: 30px; 
+            margin-top: -50px; 
+            flex-wrap: wrap; 
+            position: relative; 
+            z-index: 10; 
+        }
+
+        .plan-card { 
+            background: var(--white); 
+            padding: 40px; 
+            border: 1px solid #eee; 
+            width: 320px; 
+            transition: 0.4s; 
+            cursor: pointer; 
+            text-align: center; 
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05); 
+        }
+
+        .plan-card.highlight { 
+            border: 1px solid var(--gold-accent); 
+            box-shadow: 0 15px 40px rgba(184, 154, 91, 0.2); 
+            transform: translateY(-10px); 
+        }
+
+        .card-label { 
+            font-size: 0.7rem; 
+            letter-spacing: 2px; 
+            color: var(--gold-accent); 
+        }
+
+        .price { 
+            color: var(--gold-accent); 
+            margin: 15px 0; 
+            font-weight: 300; 
+        }
+
+        /* Heritage Section */
+        .container { 
+            max-width: 1200px; 
+            margin: 0 auto; 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap: 80px; 
+            align-items: center; 
+        }
+
+        .img-box img { 
+            width: 100%; 
+            height: 600px; 
+            object-fit: cover; 
+            border-radius: 2px; 
+            box-shadow: 20px 20px 0px var(--gold-accent); 
+        }
+
+        .features { 
+            margin-top: 30px; 
+            list-style: none; 
+            color: var(--text-gray); 
+            letter-spacing: 1px; 
+        }
+
+        .features li { 
+            margin-bottom: 12px; 
+        }
+
+        /* Gallery Section */
+        .gallery-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+            gap: 30px; 
+        }
+
+        .gallery-card { 
+            position: relative; 
+            height: 500px; 
+            overflow: hidden; 
+            background: #000; 
+        }
+
+        .gallery-card img { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover; 
+            opacity: 0.8; 
+            transition: 0.6s ease-in-out; 
+        }
+
+        .gallery-card:hover img { 
+            opacity: 1; 
+            transform: scale(1.05); 
+        }
+
+        .gallery-card .label { 
+            position: absolute; 
+            bottom: 30px; 
+            left: 30px; 
+            color: white; 
+            background: rgba(0,0,0,0.6); 
+            padding: 12px 25px; 
+            letter-spacing: 2px; 
+            text-transform: uppercase; 
+            font-size: 0.8rem; 
+            border-left: 3px solid var(--gold-accent); 
+            backdrop-filter: blur(5px); 
+        }
+
+        /* Login Box */
+        #login { 
+            background: #fff; 
+        }
+
+        .login-box { 
+            background: var(--white); 
+            padding: 60px; 
+            max-width: 450px; 
+            margin: 0 auto; 
+            text-align: center; 
+            border: 1px solid #eee; 
+        }
+
+        .login-subtext { 
+            margin-bottom: 25px; 
+            color: var(--text-gray); 
+            font-size: 0.85rem; 
+        }
+
+        input { 
+            width: 100%; 
+            padding: 15px; 
+            margin: 15px 0; 
+            border: 1px solid #ddd; 
+            background: #fff; 
+            font-size: 0.9rem; 
+            outline: none; 
+        }
+
+        input:focus { 
+            border-color: var(--gold-accent); 
+        }
+
+        .btn-login { 
+            background: var(--gold-accent); 
+            color: white; 
+            border: none; 
+            cursor: pointer; 
+            text-transform: uppercase; 
+            letter-spacing: 2px; 
+            padding: 15px; 
+            width: 100%; 
+            font-weight: bold; 
+            transition: 0.3s; 
+        }
+
+        .btn-login:hover { 
+            background: #967d4a; 
+        }
+
+        .register-link { 
+            margin-top: 20px; 
+            font-size: 0.75rem; 
+        }
+
+        .register-link a { 
+            color: var(--gold-accent); 
+        }
+
+        /* Footer */
+        footer { 
+            text-align: center; 
+            padding: 60px; 
+            background: var(--deep-black); 
+            color: #888; 
+            font-size: 0.75rem; 
+            letter-spacing: 2px; 
+            text-transform: uppercase; 
+        }
+
+        footer a:hover { 
+            color: var(--gold-accent); 
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) { 
+            .container { 
+                grid-template-columns: 1fr; 
+            } 
+            .img-box img { 
+                height: 400px; 
+                box-shadow: 10px 10px 0px var(--gold-accent); 
+            } 
+            .plan-grid { 
+                margin-top: 20px; 
+            } 
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <div>CONCIERGE: (800) ROYALE-SCENT</div>
+        <div class="top-bar-actions">
+            <a href="#selection" class="btn-nav btn-gold">DISCOVERY SET</a>
+            <a href="#login" class="btn-nav">MEMBER LOUNGE</a>
+        </div>
+    </div>
+
+    <header>
+        <div class="logo">ESSENCE <span>ROYALE</span></div>
+        <nav>
+            <ul>
+                <li><a href="#selection">Collections</a></li>
+                <li><a href="#about">Heritage</a></li>
+                <li><a href="#gallery">The Gallery</a></li>
+                <li><a href="#login">Collector's Circle</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="hero">
+        <div class="hero-content">
+            <h2>The Art of Selection</h2>
+            <p>Find your sovereign scent</p>
+        </div>
+    </section>
+
+    <section id="selection">
+        <div class="plan-grid">
+            <div id="trial-card" class="plan-card" onclick="highlightPlan('trial')">
+                <span class="card-label">BEGIN THE JOURNEY</span>
+                <h3>Discovery Set</h3>
+                <h1 class="price">350₹</h1>
+                <p>Five 2ml curated samples. Includes a credit toward your first full flacon.</p>
+            </div>
+            <div id="full-card" class="plan-card highlight" onclick="highlightPlan('full')">
+                <span class="card-label">THE SIGNATURE</span>
+                <h3>Signature Ritual</h3>
+                <h1 class="price">1900₹</h1>
+                <p>100ml Eau de Parfum encased in a hand-poured crystal flacon.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <div class="img-box">
+                <img src="https://images.unsplash.com/photo-1458538977777-0549b2370168?q=80&w=874&auto=format&fit=crop" alt="Perfume Craftsmanship">
+            </div>
+            <div class="text-box">
+                <h2>The Heritage</h2>
+                <p>Born in the lavender fields of Grasse and refined in the heart of Paris, Essence Royale represents the pinnacle of modern perfumery. We focus on the "Slow Scent" movement—allowing ingredients to macerate naturally for months to achieve unparalleled depth.</p>
+                <ul class="features">
+                    <li>✨ Sustainably Sourced Rare Botanicals</li>
+                    <li>✨ Hand-Poured Crystal Flacons</li>
+                    <li>✨ Master Perfumer Craftsmanship</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery">
+        <h2>Olfactory Collections</h2>
+        <div class="gallery-grid">
+            <div class="gallery-card">
+                <img src="https://images.unsplash.com/photo-1514557179557-9efc4d7949cc?q=80&w=870&auto=format&fit=crop" alt="Floral Collection">
+                <div class="label">The Midnight Floral</div>
+            </div>
+            <div class="gallery-card">
+                <img src="https://images.unsplash.com/photo-1686005323917-f40bd867dddd?q=80&w=387&auto=format&fit=crop" alt="Woody Collection">
+                <div class="label">Sacred Woods</div>
+            </div>
+            <div class="gallery-card">
+                <img src="https://images.unsplash.com/photo-1588619872756-bb955fe22dc2?q=80&w=387&auto=format&fit=crop" alt="Fresh Collection">
+                <div class="label">Oceanic Haze</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="login">
+        <div class="login-box">
+            <h2>The Collector's Circle</h2>
+            <p class="login-subtext">Access private sales and limited vault releases.</p>
+            <form action="#">
+                <input type="email" placeholder="Email Address" required>
+                <input type="password" placeholder="Password" required>
+                <button type="submit" class="btn-login">Enter Vault</button>
+            </form>
+            <p class="register-link"><a href="#">Register Your Bottle</a></p>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 ESSENCE ROYALE. CRAFTED IN GRASSE. | <a href="#">JOURNAL</a> | <a href="#">BOUTIQUES</a></p>
+    </footer>
+
+    <script>
+        function highlightPlan(type) {
+            const trial = document.getElementById('trial-card');
+            const full = document.getElementById('full-card');
+            trial.classList.remove('highlight');
+            full.classList.remove('highlight');
+            if(type === 'trial') { 
+                trial.classList.add('highlight'); 
+            } else { 
+                full.classList.add('highlight'); 
+            }
+        }
+    </script>
+</body>
+</html>
